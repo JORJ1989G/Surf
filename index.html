@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101112">
+  <title>MultiPiP</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/flv.js@1.6.2/dist/flv.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="MultiPiP home"><span class="brand-mark">◧</span> multipip</a>
+      <div class="top-actions">
+        <span class="count" id="count">0 videos</span>
+        <button class="button add-button" id="addButton" type="button"><span>＋</span> Add videos</button>
+        <input id="fileInput" type="file" accept="video/mp4,.mp4,video/x-flv,.flv" multiple hidden>
+      </div>
+    </header>
+
+    <section class="workspace" id="workspace">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon" aria-hidden="true"><span class="play-mark">▶</span><span class="mini-window">▣</span></div>
+        <h1>All your videos.<br><span>One picture-in-picture.</span></h1>
+        <p>Drop MP4 or FLV files here to watch them together.</p>
+        <button class="button primary" id="chooseButton" type="button">Choose videos <span>↗</span></button>
+      </div>
+      <div class="video-grid" id="videoGrid" aria-live="polite"></div>
+    </section>
+
+    <footer class="dock" id="dock" hidden>
+      <div class="dock-info"><span class="live-dot"></span><span id="dockLabel">Ready to play</span></div>
+      <div class="dock-controls">
+        <div class="skip-tools">
+          <select id="skipAmount" aria-label="Skip duration">
+            <option value="30">30 sec</option>
+            <option value="60">1 min</option>
+            <option value="120">2 min</option>
+            <option value="300">5 min</option>
+            <option value="600">10 min</option>
+          </select>
+          <button class="button quiet" id="skipButton" type="button">Skip all</button>
+        </div>
+        <div class="carousel-tools" id="carouselTools" hidden>
+          <button class="button quiet step-button" id="previousButton" type="button" aria-label="Previous video">‹ Prev</button>
+          <label class="duration-control"><input id="durationInput" type="number" min="1" max="60" step="1" value="4" aria-label="Seconds per video"> <span>sec</span></label>
+          <button class="button quiet step-button" id="nextButton" type="button" aria-label="Next video">Next ›</button>
+        </div>
+        <button class="button quiet" id="speedButton" type="button" aria-label="Change playback speed" title="Playback speed">1×</button>
+        <button class="button quiet" id="carouselButton" type="button" aria-pressed="false">Carousel</button>
+        <button class="button quiet" id="twoUpButton" type="button" aria-pressed="false">2-up</button>
+        <button class="button quiet" id="playButton" type="button" aria-label="Play all videos"><span id="playIcon">▶</span><span id="playLabel">Play all</span></button>
+        <button class="button primary pip-button" id="pipButton" type="button"><span>▣</span> Watch in PiP</button>
+      </div>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  <canvas id="composite" aria-hidden="true"></canvas>
+</body>
+</html>
